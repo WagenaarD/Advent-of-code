@@ -13,7 +13,7 @@ import re
 AOC_ANSWER = (65325, 4624)
 
 
-def score_board(grid, numbers, num_idx):
+def score_board(grid: list[list[int]], numbers: list[int], num_idx) -> int:
     return sum(val for row in grid for val in row if val not in numbers[:num_idx+1]) * numbers[num_idx]
 
 
@@ -43,7 +43,7 @@ def main(input_txt: str) -> int:
             grid_p1 = grid
             num_idx_p1 = grid_min_idx
     # Score the boards
-    score_p1 = 
+    score_p1 = score_board(grid_p1, numbers, num_idx_p1)
     score_p2 = score_board(grid_p2, numbers, num_idx_p2)
     # Return
     return (score_p1, score_p2)
