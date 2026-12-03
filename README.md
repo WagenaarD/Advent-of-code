@@ -15,7 +15,7 @@ I started doing advent of code in 2022 and merged all progress into a single git
 |2023|50|Snow|
 |2024|50|History|
 |2025*|24|Decorations|
-|2026*|4|Train|
+|2026*|6|Train|
 
 *: Since 2025, the elves learned project management. Their new efficiency reduced the number of required stars per year from 50 to 24.
 
