@@ -10,7 +10,7 @@ __version__   = '1.0.1'
 import sys
 from typing import Callable
 
-def aoc_run(name: str, file_path: str, main: Callable, AOC_ANSWER: tuple[int, int], file_name: str = 'in'):
+def aoc_run(name: str, file_path: str, main: Callable, AOC_ANSWER: tuple[int | None, int | None], file_name: str = 'in'):
     if name != '__main__':
         return
     if sys.stdin.isatty():
