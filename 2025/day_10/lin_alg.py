@@ -50,19 +50,25 @@ def part_one(input_txt: str) -> int:
     return score_p1
 
 
-def get_row_echelon_form(matrix: list[list[Fraction]], verbose = True) -> tuple[list[int], list[list[Fraction]]]:
+def get_row_echelon_form(matrix: list[list[Fraction]], verbose = True, visualize = None) -> tuple[list[int], list[list[Fraction]]]:
+    """
+    Beware, this is imported by 2026/day_07. Changing this code may break that code.
+    """
+    if visualize is None:
+        visualize = verbose
     free_variables = []
     selected_row_idx, processed_rows = 0, 0
     for col_idx in range(len(matrix[0]) - 1):
-        if verbose:
+        if visualize:
             print_matrix(matrix)
-            print(f'{processed_rows=} {free_variables=}, {col_idx=}')
+        if verbose:
+            print(f'{processed_rows=} {free_variables=}, {col_idx=} {len(matrix)=}')
         # Take any row that has a value for col_idx
         for row_idx in range(processed_rows, len(matrix)):
             if matrix[row_idx][col_idx]:
                 selected_row_idx = row_idx
                 if verbose:
-                    print(f'{selected_row_idx=} for {col_idx=}')
+                    print(f'{selected_row_idx=} for {col_idx=}. {len(matrix)=}')
                 break
         else:
             free_variables.append(col_idx)
@@ -78,8 +84,9 @@ def get_row_echelon_form(matrix: list[list[Fraction]], verbose = True) -> tuple[
         matrix[processed_rows], matrix[selected_row_idx] = matrix[selected_row_idx], matrix[processed_rows]
         processed_rows += 1
     if verbose:
-        print(f'Final row-echelon-form matrix')
         print(f'{free_variables=}')
+    if visualize:
+        print(f'Final row-echelon-form matrix')
         print_matrix(matrix)
     return (free_variables, matrix)
 
@@ -99,10 +106,6 @@ def print_matrix(matrix: list[list[Fraction]]):
 @print_function
 def part_two(input_txt: str, verbose: bool = True) -> int:
     """
-    Solved with Z3 arithmatic solver. I hate it with a passion, but it is very strong and 
-    surprisingly fast.
-
-    Z3 defines a set of algebraic equations which it solves algebraically. 
     """
     lines = input_txt.split('\n')
     score_p2 = 0
