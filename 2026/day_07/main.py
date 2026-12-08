@@ -193,7 +193,7 @@ def linalg_solve(input_txt: str, target: str, axis: int = 0):
 @print_function
 def part_two(input_txt: str) -> str:
     out = linalg_solve(input_txt, 'X')
-    return str(out)[1:-1].replace(' ', '')
+    return ','.join(str(num) for num in out)
     # pos_z3 = solve_z3(input_txt)
     # # plot_pos(pos_z3)
     # to_str = lambda x: f'{x[0]},{x[1]}'
