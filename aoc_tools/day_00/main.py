@@ -43,4 +43,5 @@ def main(input_txt: str) -> tuple[int, int]:
         part_two(input_txt)
     )
 
-aoc_run( __name__, __file__, main, AOC_ANSWER)
+aoc_run( __name__, __file__, main, AOC_ANSWER, 'ex')
+# aoc_run( __name__, __file__, main, AOC_ANSWER)

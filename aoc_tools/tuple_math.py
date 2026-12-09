@@ -148,6 +148,9 @@ class Pos(tuple):
         """Performs scalar (int or float) or element-wise (2D tuple) multiplication"""
         return self.__apply_operator(operator.mul, other)
 
+    def __rmul__(self, other: int | float) -> 'Pos':
+        return self.__mul__(other)
+
     def __truediv__(self, other: tuple | int | float) -> 'Pos':
         """Performs scalar (int or float) or element-wise (2D tuple) true division"""
         return self.__apply_operator(operator.truediv, other)
